@@ -4,6 +4,7 @@ Notable changes to `tare.tools.specgraph` are recorded here, newest first.
 
 ## Unreleased
 
+- Remove retired `tools/pilot_http.py` (which imported removed `compute_plane.{http_transport,agent_session,http_runtime}` modules), fail closed explicitly if an `http-*` pilot host is requested in `tools/qualify_context_pilot.py`, and remove the dead conditional filter in `src/specgraph/cache.py` `ImportFrom` staleness extraction.
 - The pre-push hook now checks unpublished commits' author and committer emails via `tools/push_preflight.py`, refusing any non-GitHub-noreply address before pushing branches or tags (and cleanly ignoring an empty line forwarded by a hook wrapper).
 - CI runs on GitHub-hosted Linux and Windows runners (`Tests (linux)`, `Tests (windows)`) with the README's full-suite commands: the kernel and runtime install from their public repositories at the pinned commits, Rust comes from the runner image with a build cache, and the deploy-key clones and the hand-installed MinGW and rustup are gone. The repository variables `CI_RUNNER_LINUX` and `CI_RUNNER_WINDOWS` move it to your own runners, and pull requests from forks then skip it.
 - The source-identity pilot test expects the pinned kernel's `read` line format, `N|text` (`1|# source`).

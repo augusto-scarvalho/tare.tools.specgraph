@@ -439,14 +439,10 @@ class IncrementalCacheEngine:
                             elif isinstance(n, ast.ImportFrom):
                                 mod = n.module or ""
                                 for alias in n.names:
-                                    sym_name = alias.name
-                                    target_suffix = f"{mod}.py:{sym_name}" if mod else f":{sym_name}"
                                     for c_rel, c_fp in cached_files.items():
                                         if (mod and c_rel.endswith(f"{mod}.py")) or c_rel.endswith(f"/{mod}.py"):
-                                            for ext_n in c_fp.extracted_nodes:
-                                                if ext_n.endswith(f":{sym_name}") or ext_n == sym_name:
-                                                    tags.add(ext_n)
-                                                tags.add(ext_n)
+                                            # Importing any symbol from a cached module conservatively impacts its extracted nodes.
+                                            tags.update(c_fp.extracted_nodes)
                     except Exception:
                         pass
             except Exception:

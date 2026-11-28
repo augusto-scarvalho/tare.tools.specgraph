@@ -241,15 +241,7 @@ def prepare(manifest, output):
         elif host['kind'] not in ('claude', 'codex', 'agy'):
             raise ValueError('unsupported host')
         if host['kind'].startswith('http-'):
-            if type(host.get('max_turns')) is not int or not 1 <= host['max_turns'] <= 30:
-                raise ValueError('explicit bounded HTTP turn budget required')
-            for name in ('kernel_path', 'runtime_path'):
-                folder = Path(host[name]).resolve(); host[name] = str(folder)
-                if not folder.is_dir(): raise ValueError('managed HTTP source directory missing')
-                for path in folder.rglob('*.py'):
-                    files[str(path)] = sha(path.read_bytes())
-            from pilot_http import validate_host
-            validate_host(host)
+            raise ValueError('retired HTTP pilot transport (tools/pilot_http.py) was removed; use native hosts')
         if host['kind'].startswith('aider-'):
             aider_context_limits(host)
         if not host.get('tool_policy'):
