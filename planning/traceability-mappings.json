@@ -2,92 +2,1174 @@
   "schema": "tare.tools/traceability-mappings/1",
   "authority": "NONE",
   "mappings": [
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_confirm","rationale":"Reexecutes missed full-run failures in isolation and partitions confirmed omissions from unstable failures; a local result grants no qualification.","test_refs":["tests/test_x5_compare_governance.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-02","AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:compare","rationale":"Applies unique bounded mutations in temporary copies, compares candidate/full failures, suspends on confirmed omissions and accounts for observed phases without claiming the exploratory 30 percent target or broad adoption.","test_refs":["tests/test_x5_compare_governance.py","tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:compare.seconds","rationale":"Rejects nonnumeric, boolean, negative and nonfinite capture, selection and execution costs; missing comparable measurements remain unknown rather than presumed savings.","test_refs":["tests/test_x5_compare_governance.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-02","AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:compare.run","rationale":"Runs each requested comparison phase against the mutant copy and records validated command and wall costs for actual calls, including confirmation rather than inferred executions.","test_refs":["tests/test_x5_compare_governance.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:compare.confirm_runner","rationale":"Routes isolated missed-test reexecution through the confirmation phase, preserving the mutant directory and distinguishing repeatable omission from instability.","test_refs":["tests/test_x5_compare_governance.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:compare.excluded","rationale":"Excludes only the existing copy-time cache, Git, environment and target directories while retaining ordinary fixture files and leaving original files and governed configuration unchanged.","test_refs":["tests/test_x5_compare_governance.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files","rationale":"Computes conservative reverse import closures for direct, transitive, lazy, script and code-string dependencies; unavailable analyzers fall back without granting execution authority.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.files","rationale":"Enumerates Python files under explicit source/test folders, providing the bounded fixture inventory used for conservative import candidates.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.reached","rationale":"Includes project package prefixes of imported names so package initialization remains part of conservative AST reachability.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.names_in","rationale":"Extracts absolute/relative imports and module names inside strings, including code passed to Python and conservative lazy package members.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.dependencies","rationale":"Parses cached AST dependencies and expands an unparsable file to all project modules rather than silently losing candidates.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.file_dependencies","rationale":"Combines analyzer imports with package initialization, lazy expansion, script paths and textual imports; AST remains the fallback engine.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_ruff_import_graph","rationale":"Returns no graph on missing Ruff, timeout, unsuccessful exit or invalid JSON/shape, activating the tested conservative AST fallback.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:core_binary","rationale":"An explicitly configured nonexistent core resolves to None, preserving fallback rather than assuming native impact proof.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:symbol_impact","rationale":"Returns None without a usable core so recommendation uses static policy; native execution coverage remains a separately reported conditional test.","test_refs":["tests/test_test_selection.py","tests/test_x5_scoped_gate.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_lazy_package","rationale":"Detects package __getattr__ and treats missing or undecodable package text conservatively as lazy; ordinary readable packages do not require that expansion.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_change","rationale":"Separates path and numeric line for recommendation reachability; noncanonical and nonpositive changes remain subject to explicit applicability fallback.","test_refs":["tests/test_x5_pilot.py","tests/test_x5_scoped_gate.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_applicability","rationale":"Reports structural invalidations for capture, configuration, environment, mandatory and impact gaps; even CANDIDATE retains false execution_authorized and supports_success.","test_refs":["tests/test_x5_pilot.py","tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_applicability.safe","rationale":"Refuses absolute, traversing and noncanonical relative paths before structural advice; invalid paths produce FALLBACK rather than candidate authority.","test_refs":["tests/test_x5_pilot.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01","AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:recommend_from_receipt","rationale":"Separates locally observed candidates, static impact, mandatory tests and unproven blocks; stale/config/environment/data gaps and untrusted EXTERNALLY_VERIFIED strings retain full-suite fallback.","test_refs":["tests/test_test_selection.py","tests/test_x5_pilot.py","tests/test_x5_scoped_gate.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md","source_sha256":"faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205","criteria":["AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:recommend_from_receipt","rationale":"Requires callable independent verification, current owner observations and exact scope digest, target hashes and coverage before scoped C5 composition; artifact/target changes invalidate it and immediate rechecking remains the executor's responsibility.","test_refs":["tests/test_x5_scoped_gate.py","tests/test_x5_executor_integration.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01","AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:recommend_tests","rationale":"Labels static references and unproven changes while returning FULL_SUITE even for complete:true; mandatory tests remain in the command and no coverage attestation is inferred.","test_refs":["tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/x5_scope.py:_text","rationale":"Rejects empty/non-string and control-containing scope text, including DEL in nodeids, before canonical binding.","test_refs":["tests/test_x5_scope.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/x5_scope.py:_path","rationale":"Normalizes relative scope paths while rejecting traversal and absolute/drive paths; fingerprint and nodeid callers additionally require canonical spelling.","test_refs":["tests/test_x5_scope.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/x5_scope.py:_block","rationale":"Requires positive decimal source lines and normalized relative paths, rejecting missing, nonnumeric and nonpositive line specifications.","test_refs":["tests/test_x5_scope.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/x5_scope.py:_nodeid","rationale":"Requires canonical pytest path/name identities and refuses controls, traversal, missing names and noncanonical path prefixes before inventory membership checks.","test_refs":["tests/test_x5_scope.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/x5_scope.py:_json","rationale":"Recursively rejects Python-only capture values and non-string object keys before canonical serialization also refuses NaN/infinity.","test_refs":["tests/test_x5_scope.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/x5_scope.py:_build","rationale":"Binds canonical capture, current fingerprints, changed lines, selected and mandatory inventories; rejects unlisted/add/remove changes, invalid fingerprints, unknown nodeids and out-of-range target lines.","test_refs":["tests/test_x5_scope.py","tests/test_x5_scoped_gate.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/x5_scope.py:build_x5_scope","rationale":"Returns deterministic normalized scope without mutating inputs; canonical digest changes with target, capture, selection or mandatory and malformed input fails closed as ValueError, never execution authority.","test_refs":["tests/test_x5_scope.py","tests/test_x5_scoped_gate.py","tests/test_x5_executor_integration.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01","AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/_pytest_x5.py:_stop","rationale":"Clears accumulated observation data and preserves the first truncation reason; bounded synthetic overflow receipts remain unusable and retain pytest exit status.","test_refs":["tests/test_pytest_x5_bounds.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01","AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/_pytest_x5.py:_charge","rationale":"Bounds UTF-8 text and estimated serialized storage, producing explicit TEXT_LIMIT or BYTE_LIMIT rather than a usable clipped capture.","test_refs":["tests/test_pytest_x5_bounds.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_collection_finish","rationale":"Records collected nodeids only while reporting is enabled and bounds their inventory; the small real run checks inventory against execution keys.","test_refs":["tests/test_pytest_x5_bounds.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01","AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_runtest_logreport","rationale":"Records failed nodeids and setup/call/teardown durations in a tiny real failing fixture; measurements are local observations, not savings or execution attestation.","test_refs":["tests/test_pytest_x5_bounds.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_runtest_protocol","rationale":"Installs per-test tracing and restores the prior trace callback even after pair overflow; the bounded real fixture observes Python lines without claiming transitive closure.","test_refs":["tests/test_pytest_x5_bounds.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01","AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_runtest_protocol.trace","rationale":"Collects unique Python path/line observations beneath the root and stops on pair overflow; does not claim threads, subprocesses or native coverage.","test_refs":["tests/test_pytest_x5_bounds.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01","AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_sessionfinish","rationale":"Writes a bounded observation with explicit completion flags and original exit status; missing reporting or an unwritable destination cannot manufacture success evidence.","test_refs":["tests/test_pytest_x5_bounds.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_sessionfinish.payload","rationale":"Serializes nodeids, executed blocks, failures, timings, counters and completion state; independently decoded bounded and real-run receipts check these observation fields.","test_refs":["tests/test_pytest_x5_bounds.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_sha","rationale":"Computes exact byte SHA-256 for local capture identity; independent hashlib expectations check a known payload and capture digest fields without conferring authority.","test_refs":["tests/test_x5_observation_governance.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_files","rationale":"Fingerprints sorted Python/config/requirements files while excluding observation caches and Git data; changed fingerprints retain conservative recommendation fallback.","test_refs":["tests/test_x5_observation_governance.py","tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_environment","rationale":"Records exact Python, executable, platform, pytest and pytest environment values, retaining None when pytest metadata is absent and fallback on environment mismatch.","test_refs":["tests/test_x5_observation_governance.py","tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:pytest_command","rationale":"Preserves short selections and writes one argument per line to a pytest argfile above 30000 command-line characters; command construction grants no execution permission.","test_refs":["tests/test_x5_observation_governance.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:_run","rationale":"Rejects explicit incomplete or truncated observations even with nonempty tests, plus missing inventory, collection errors and foreign origin; preserves usable legacy receipts and local elapsed/output accounting.","test_refs":["tests/test_x5_observation_governance.py","tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md","source_sha256":"199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66","criteria":["AC-01","AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/test_selection.py:capture","rationale":"Persists fingerprints, config/environment hashes and scan/suite/capture costs with local unattested coverage and UNKNOWN closure; synthetic accounting does not demonstrate operational savings.","test_refs":["tests/test_x5_observation_governance.py","tests/test_test_selection.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md","source_sha256":"faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/traceability.py:_relative","rationale":"Rejects noncanonical, traversing, Windows and control-character paths before exact owner-qualified mapping resolution.","test_refs":["tests/test_governance_support.py","tests/test_traceability_mappings.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md","source_sha256":"faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/traceability.py:mapping_files","rationale":"Selects only explicit JSON files; diagnoses missing, excluded, duplicate, unsafe and oversized selections while enforcing the 16-file bound.","test_refs":["tests/test_governance_support.py","tests/test_traceability_mappings.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md","source_sha256":"faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/traceability.py:_read","rationale":"Bounds source and mapping bytes on disk and in memory, rejects non-bytes inputs, and refuses filesystem escape or symlink sources before source-hash validation.","test_refs":["tests/test_governance_support.py","tests/test_traceability_mappings.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md","source_sha256":"faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/traceability.py:_unique_object","rationale":"Rejects duplicate JSON keys including nested objects instead of silently replacing source-qualified mapping fields.","test_refs":["tests/test_governance_support.py","tests/test_traceability_mappings.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C7.md","source_sha256":"a65a587a309d3f8a6c8db386910021f122fbe14d2505cf813b2fa258846aaa8e","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/hook_context.py:context_hint.bounded","rationale":"Returns complete JSON plus LF within the UTF-8 byte budget or BUDGET_REQUIRED with the canonical full-packet digest, without clipping mandatory identity or criteria.","test_refs":["tests/test_governance_support.py","tests/test_hook_context.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md","source_sha256":"faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/evidence.py:classify_test_relation","rationale":"Separately classifies static references, verifies declarations, executed coverage and unknown relations; classification alone grants no attestation.","test_refs":["tests/test_governance_support.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-LEXICAL-INTENT.md","source_sha256":"8ebd88156d167d994cdca4e63eae8e5f42dd9afbf204ea72e2168f7e2aec90a1","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/lexical.py:indexed_text","rationale":"Publishes decomposed CamelCase, snake_case and accent-normalized tokens used by persistent postings without claiming translation or semantic identity.","test_refs":["tests/test_governance_support.py","tests/test_lexical_intent.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-LEXICAL-INTENT.md","source_sha256":"8ebd88156d167d994cdca4e63eae8e5f42dd9afbf204ea72e2168f7e2aec90a1","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/lexical.py:match_expression","rationale":"Quotes normalized literal tokens and distinguishes natural-language OR from identifier AND expressions, including empty terms.","test_refs":["tests/test_governance_support.py","tests/test_lexical_quality.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-LEXICAL-INTENT.md","source_sha256":"8ebd88156d167d994cdca4e63eae8e5f42dd9afbf204ea72e2168f7e2aec90a1","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/retrieval.py:retrieve.admit","rationale":"Bounds visited nodes during published SPEC/ADR expansion and reports intent_node_limit rather than admitting additional nodes; bounded retrieval preserves declared edge and source provenance.","test_refs":["tests/test_lexical_intent.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md","source_sha256":"faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/ontology.py:OntologyFederationError","rationale":"ValueError subtype raised for an invalid explicit owner selection, which ground --read-bodies reports as a failure before any acquisition.","test_refs":["tests/test_federation.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md","source_sha256":"faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/ontology.py:parse_owner_roots","rationale":"Parses the explicit REPOSITORY=PATH owner checkouts that ground --read-bodies acquires bodies from, resolving relative paths against the caller base; rejects absent components and normalized duplicate owner names.","test_refs":["tests/test_federation.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:ASTPydanticVisitor","rationale":"Extracts supported Python model forms from AST while ignoring ordinary classes and never executing module effects.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:ASTPydanticVisitor.__init__","rationale":"Normalizes backslash source paths and initializes per-visitor contract collections independently.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:ASTPydanticVisitor._extract_spec_links","rationale":"Normalizes and deduplicates model docstring tags, including absent and criterion-free annotations.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:ASTPydanticVisitor.visit_ClassDef","rationale":"Recognizes BaseModel/Schema and supported simple, qualified and called dataclass decorators; preserves local annotated types, defaults, lines and own tags.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:JSONSchemaParser","rationale":"Provides shallow JSON Schema extraction distinct from ordinary JSON and explicit malformed JSON diagnostics, without reference resolution.","test_refs":["tests/test_governance_schema.py","tests/test_specgraph_core.py","tests/test_adversarial_probes.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-03"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:JSONSchemaParser.parse_file","rationale":"Preserves property types/descriptions, required membership, deduplicated tags, relative identity and bounded raw text; reports parse, read, encoding and escape errors.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SQLSchemaParser","rationale":"Extracts bounded table/view contracts while retaining diagnostics for unsupported residual SQL rather than claiming a complete SQL parser.","test_refs":["tests/test_governance_schema.py","tests/test_specgraph_core.py","tests/test_adversarial_probes.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SQLSchemaParser._extract_spec_tags","rationale":"Reads explicit SQL comment annotations with normalized criteria and deduplicated criterion-free tags; changed tags alter extracted links.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-02"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SQLSchemaParser.parse_file","rationale":"Preserves table/view IDs, lines, raw definitions and NUMERIC(10,2); skips table constraints as fields and diagnoses residual ALTER, invalid UTF-8, read errors and root escape.","test_refs":["tests/test_governance_schema.py","tests/test_adversarial_probes.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-02","AC-03","AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaContract","rationale":"Constructs cross-format contract records with relative identity, kind, line bounds, fields, tags and raw text, with independent mutable defaults.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-02","AC-03","AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaField","rationale":"Constructs fields preserving name, type, required and description; default values and format-specific required/default mutations are explicitly compared.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-02","AC-03","AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaParser","rationale":"Coordinates offline SQL, JSON and AST model discovery while retaining valid records alongside aggregated diagnostics.","test_refs":["tests/test_governance_schema.py","tests/test_specgraph_core.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-02","AC-03","AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaParser.discover_schemas","rationale":"Discovers explicit files/directories across .sql/.ddl/.json/.py, honors excluded components, ignores other suffixes and aggregates malformed JSON, AST, encoding and escaping search errors.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-04"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaParser.parse_python_models","rationale":"Reads strict UTF-8 and parses local model AST without executing fixture effects; reports syntax, read, encoding and path escape failures.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-02","AC-03","AC-04"],"target_kind":"schema","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaContract","rationale":"Independent schema record: asdict checks all contract field defaults and isolated field/tag lists, complemented by exact SQL, JSON and Python extracted record assertions.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-02","AC-03","AC-04"],"target_kind":"schema","target_id":"tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaField","rationale":"Independent schema record: asdict checks name/type/required/description defaults, with cross-format field equality and positive/negative required, type and description mutations.","test_refs":["tests/test_governance_schema.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor","rationale":"Coordinates AST-only route/tool extraction with lexical identities; forbidden module effect is never executed.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.__init__","rationale":"Initializes independent collections, normalized paths, lexical identities and local handler references; tree-less fallback retains normalized identity.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor._collect_prefixes","rationale":"Combines literal APIRouter/Blueprint prefixes with local include/register prefixes into exact endpoint paths.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor._extract_spec_links","rationale":"Normalizes explicit spec/criterion tags, removes repeated tags and preserves empty or criterion-free annotations.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor._inspect_function","rationale":"Extracts literal route methods/default GET and called/bare MCP decorators with published name, positional parameters, description and tags.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.visit_AsyncFunctionDef","rationale":"Inspects async endpoint/tool definitions and restores scope after traversal, preserving nested async tool identity.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.visit_ClassDef","rationale":"Maintains and restores class scopes so method endpoints and tools retain Service-qualified handlers without leaking scope.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.visit_Expr","rationale":"Extracts positional/keyword imperative registrations with literal methods, router prefix, lexical handler or explicit dynamic_handler fallback.","test_refs":["tests/test_governance_api.py","tests/test_python_resolution.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.visit_FunctionDef","rationale":"Inspects synchronous definitions and traverses nested functions with outer.handler identity while restoring scope.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ApiAndMcpParser","rationale":"Provides bounded offline file/discovery extraction returning endpoints, tools and explicit diagnostics rather than importing fixture modules.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ApiAndMcpParser.discover_apis_and_tools","rationale":"Honors explicit file/directory searches and excluded path components, aggregating AST/UTF-8/security errors with valid results.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ApiAndMcpParser.parse_file","rationale":"Reads strict UTF-8 and parses AST without executing a forbidden top-level effect; reports invalid syntax/encoding and root escape.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ApiEndpoint","rationale":"Constructs endpoint records preserving method/path, handler, source lines, docstring and independent linked_specs defaults.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"code","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:McpToolContract","rationale":"Constructs MCP records preserving published name/description, handler, lines and independent parameter/tag lists.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"schema","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:ApiEndpoint","rationale":"Endpoint schema fields/defaults are compared explicitly via asdict, including line bounds, nullable docstring and isolated tags; independent of its code binding.","test_refs":["tests/test_governance_api.py"]},
-    {"source_ref":"tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md","source_sha256":"8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7","criteria":["AC-01"],"target_kind":"schema","target_id":"tare.tools.specgraph:src/specgraph/api_parser.py:McpToolContract","rationale":"MCP schema fields/defaults are compared explicitly via asdict, including source identity, published metadata and isolated parameter/tag lists; independent of its code binding.","test_refs":["tests/test_governance_api.py"]},
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_confirm",
+      "rationale": "Reexecutes missed full-run failures in isolation and partitions confirmed omissions from unstable failures; a local result grants no qualification.",
+      "test_refs": [
+        "tests/test_x5_compare_governance.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-02",
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:compare",
+      "rationale": "Applies unique bounded mutations in temporary copies, compares candidate/full failures, suspends on confirmed omissions and accounts for observed phases without claiming the exploratory 30 percent target or broad adoption.",
+      "test_refs": [
+        "tests/test_x5_compare_governance.py",
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:compare.seconds",
+      "rationale": "Rejects nonnumeric, boolean, negative and nonfinite capture, selection and execution costs; missing comparable measurements remain unknown rather than presumed savings.",
+      "test_refs": [
+        "tests/test_x5_compare_governance.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-02",
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:compare.run",
+      "rationale": "Runs each requested comparison phase against the mutant copy and records validated command and wall costs for actual calls, including confirmation rather than inferred executions.",
+      "test_refs": [
+        "tests/test_x5_compare_governance.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:compare.confirm_runner",
+      "rationale": "Routes isolated missed-test reexecution through the confirmation phase, preserving the mutant directory and distinguishing repeatable omission from instability.",
+      "test_refs": [
+        "tests/test_x5_compare_governance.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:compare.excluded",
+      "rationale": "Excludes only the existing copy-time cache, Git, environment and target directories while retaining ordinary fixture files and leaving original files and governed configuration unchanged.",
+      "test_refs": [
+        "tests/test_x5_compare_governance.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files",
+      "rationale": "Computes conservative reverse import closures for direct, transitive, lazy, script and code-string dependencies; unavailable analyzers fall back without granting execution authority.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.files",
+      "rationale": "Enumerates Python files under explicit source/test folders, providing the bounded fixture inventory used for conservative import candidates.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.reached",
+      "rationale": "Includes project package prefixes of imported names so package initialization remains part of conservative AST reachability.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.names_in",
+      "rationale": "Extracts absolute/relative imports and module names inside strings, including code passed to Python and conservative lazy package members.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.dependencies",
+      "rationale": "Parses cached AST dependencies and expands an unparsable file to all project modules rather than silently losing candidates.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:static_test_files.file_dependencies",
+      "rationale": "Combines analyzer imports with package initialization, lazy expansion, script paths and textual imports; AST remains the fallback engine.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_ruff_import_graph",
+      "rationale": "Returns no graph on missing Ruff, timeout, unsuccessful exit or invalid JSON/shape, activating the tested conservative AST fallback.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:core_binary",
+      "rationale": "An explicitly configured nonexistent core resolves to None, preserving fallback rather than assuming native impact proof.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:symbol_impact",
+      "rationale": "Returns None without a usable core so recommendation uses static policy; native execution coverage remains a separately reported conditional test.",
+      "test_refs": [
+        "tests/test_test_selection.py",
+        "tests/test_x5_scoped_gate.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_lazy_package",
+      "rationale": "Detects package __getattr__ and treats missing or undecodable package text conservatively as lazy; ordinary readable packages do not require that expansion.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_change",
+      "rationale": "Separates path and numeric line for recommendation reachability; noncanonical and nonpositive changes remain subject to explicit applicability fallback.",
+      "test_refs": [
+        "tests/test_x5_pilot.py",
+        "tests/test_x5_scoped_gate.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_applicability",
+      "rationale": "Reports structural invalidations for capture, configuration, environment, mandatory and impact gaps; even CANDIDATE retains false execution_authorized and supports_success.",
+      "test_refs": [
+        "tests/test_x5_pilot.py",
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_applicability.safe",
+      "rationale": "Refuses absolute, traversing and noncanonical relative paths before structural advice; invalid paths produce FALLBACK rather than candidate authority.",
+      "test_refs": [
+        "tests/test_x5_pilot.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01",
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:recommend_from_receipt",
+      "rationale": "Separates locally observed candidates, static impact, mandatory tests and unproven blocks; stale/config/environment/data gaps and untrusted EXTERNALLY_VERIFIED strings retain full-suite fallback.",
+      "test_refs": [
+        "tests/test_test_selection.py",
+        "tests/test_x5_pilot.py",
+        "tests/test_x5_scoped_gate.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md",
+      "source_sha256": "faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205",
+      "criteria": [
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:recommend_from_receipt",
+      "rationale": "Requires callable independent verification, current owner observations and exact scope digest, target hashes and coverage before scoped C5 composition; artifact/target changes invalidate it and immediate rechecking remains the executor's responsibility.",
+      "test_refs": [
+        "tests/test_x5_scoped_gate.py",
+        "tests/test_x5_executor_integration.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01",
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:recommend_tests",
+      "rationale": "Labels static references and unproven changes while returning FULL_SUITE even for complete:true; mandatory tests remain in the command and no coverage attestation is inferred.",
+      "test_refs": [
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/x5_scope.py:_text",
+      "rationale": "Rejects empty/non-string and control-containing scope text, including DEL in nodeids, before canonical binding.",
+      "test_refs": [
+        "tests/test_x5_scope.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/x5_scope.py:_path",
+      "rationale": "Normalizes relative scope paths while rejecting traversal and absolute/drive paths; fingerprint and nodeid callers additionally require canonical spelling.",
+      "test_refs": [
+        "tests/test_x5_scope.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/x5_scope.py:_block",
+      "rationale": "Requires positive decimal source lines and normalized relative paths, rejecting missing, nonnumeric and nonpositive line specifications.",
+      "test_refs": [
+        "tests/test_x5_scope.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/x5_scope.py:_nodeid",
+      "rationale": "Requires canonical pytest path/name identities and refuses controls, traversal, missing names and noncanonical path prefixes before inventory membership checks.",
+      "test_refs": [
+        "tests/test_x5_scope.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/x5_scope.py:_json",
+      "rationale": "Recursively rejects Python-only capture values and non-string object keys before canonical serialization also refuses NaN/infinity.",
+      "test_refs": [
+        "tests/test_x5_scope.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/x5_scope.py:_build",
+      "rationale": "Binds canonical capture, current fingerprints, changed lines, selected and mandatory inventories; rejects unlisted/add/remove changes, invalid fingerprints, unknown nodeids and out-of-range target lines.",
+      "test_refs": [
+        "tests/test_x5_scope.py",
+        "tests/test_x5_scoped_gate.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/x5_scope.py:build_x5_scope",
+      "rationale": "Returns deterministic normalized scope without mutating inputs; canonical digest changes with target, capture, selection or mandatory and malformed input fails closed as ValueError, never execution authority.",
+      "test_refs": [
+        "tests/test_x5_scope.py",
+        "tests/test_x5_scoped_gate.py",
+        "tests/test_x5_executor_integration.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01",
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/_pytest_x5.py:_stop",
+      "rationale": "Clears accumulated observation data and preserves the first truncation reason; bounded synthetic overflow receipts remain unusable and retain pytest exit status.",
+      "test_refs": [
+        "tests/test_pytest_x5_bounds.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01",
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/_pytest_x5.py:_charge",
+      "rationale": "Bounds UTF-8 text and estimated serialized storage, producing explicit TEXT_LIMIT or BYTE_LIMIT rather than a usable clipped capture.",
+      "test_refs": [
+        "tests/test_pytest_x5_bounds.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_collection_finish",
+      "rationale": "Records collected nodeids only while reporting is enabled and bounds their inventory; the small real run checks inventory against execution keys.",
+      "test_refs": [
+        "tests/test_pytest_x5_bounds.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01",
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_runtest_logreport",
+      "rationale": "Records failed nodeids and setup/call/teardown durations in a tiny real failing fixture; measurements are local observations, not savings or execution attestation.",
+      "test_refs": [
+        "tests/test_pytest_x5_bounds.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_runtest_protocol",
+      "rationale": "Installs per-test tracing and restores the prior trace callback even after pair overflow; the bounded real fixture observes Python lines without claiming transitive closure.",
+      "test_refs": [
+        "tests/test_pytest_x5_bounds.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01",
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_runtest_protocol.trace",
+      "rationale": "Collects unique Python path/line observations beneath the root and stops on pair overflow; does not claim threads, subprocesses or native coverage.",
+      "test_refs": [
+        "tests/test_pytest_x5_bounds.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01",
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_sessionfinish",
+      "rationale": "Writes a bounded observation with explicit completion flags and original exit status; missing reporting or an unwritable destination cannot manufacture success evidence.",
+      "test_refs": [
+        "tests/test_pytest_x5_bounds.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/_pytest_x5.py:pytest_sessionfinish.payload",
+      "rationale": "Serializes nodeids, executed blocks, failures, timings, counters and completion state; independently decoded bounded and real-run receipts check these observation fields.",
+      "test_refs": [
+        "tests/test_pytest_x5_bounds.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_sha",
+      "rationale": "Computes exact byte SHA-256 for local capture identity; independent hashlib expectations check a known payload and capture digest fields without conferring authority.",
+      "test_refs": [
+        "tests/test_x5_observation_governance.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_files",
+      "rationale": "Fingerprints sorted Python/config/requirements files while excluding observation caches and Git data; changed fingerprints retain conservative recommendation fallback.",
+      "test_refs": [
+        "tests/test_x5_observation_governance.py",
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_environment",
+      "rationale": "Records exact Python, executable, platform, pytest and pytest environment values, retaining None when pytest metadata is absent and fallback on environment mismatch.",
+      "test_refs": [
+        "tests/test_x5_observation_governance.py",
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:pytest_command",
+      "rationale": "Preserves short selections and writes one argument per line to a pytest argfile above 30000 command-line characters; command construction grants no execution permission.",
+      "test_refs": [
+        "tests/test_x5_observation_governance.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:_run",
+      "rationale": "Rejects explicit incomplete or truncated observations even with nonempty tests, plus missing inventory, collection errors and foreign origin; preserves usable legacy receipts and local elapsed/output accounting.",
+      "test_refs": [
+        "tests/test_x5_observation_governance.py",
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X5.md",
+      "source_sha256": "199ff47be0e01a2e163b2fb3c6d8c7d050ae1d378590d76659a1ef8f3f589e66",
+      "criteria": [
+        "AC-01",
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/test_selection.py:capture",
+      "rationale": "Persists fingerprints, config/environment hashes and scan/suite/capture costs with local unattested coverage and UNKNOWN closure; synthetic accounting does not demonstrate operational savings.",
+      "test_refs": [
+        "tests/test_x5_observation_governance.py",
+        "tests/test_test_selection.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md",
+      "source_sha256": "faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/traceability.py:_relative",
+      "rationale": "Rejects noncanonical, traversing, Windows and control-character paths before exact owner-qualified mapping resolution.",
+      "test_refs": [
+        "tests/test_governance_support.py",
+        "tests/test_traceability_mappings.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md",
+      "source_sha256": "faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/traceability.py:mapping_files",
+      "rationale": "Selects only explicit JSON files; diagnoses missing, excluded, duplicate, unsafe and oversized selections while enforcing the 16-file bound.",
+      "test_refs": [
+        "tests/test_governance_support.py",
+        "tests/test_traceability_mappings.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md",
+      "source_sha256": "faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/traceability.py:_read",
+      "rationale": "Bounds source and mapping bytes on disk and in memory, rejects non-bytes inputs, and refuses filesystem escape or symlink sources before source-hash validation.",
+      "test_refs": [
+        "tests/test_governance_support.py",
+        "tests/test_traceability_mappings.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md",
+      "source_sha256": "faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/traceability.py:_unique_object",
+      "rationale": "Rejects duplicate JSON keys including nested objects instead of silently replacing source-qualified mapping fields.",
+      "test_refs": [
+        "tests/test_governance_support.py",
+        "tests/test_traceability_mappings.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C7.md",
+      "source_sha256": "a65a587a309d3f8a6c8db386910021f122fbe14d2505cf813b2fa258846aaa8e",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/hook_context.py:context_hint.bounded",
+      "rationale": "Returns complete JSON plus LF within the UTF-8 byte budget or BUDGET_REQUIRED with the canonical full-packet digest, without clipping mandatory identity or criteria.",
+      "test_refs": [
+        "tests/test_governance_support.py",
+        "tests/test_hook_context.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md",
+      "source_sha256": "faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/evidence.py:classify_test_relation",
+      "rationale": "Separately classifies static references, verifies declarations, executed coverage and unknown relations; classification alone grants no attestation.",
+      "test_refs": [
+        "tests/test_governance_support.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-LEXICAL-INTENT.md",
+      "source_sha256": "8ebd88156d167d994cdca4e63eae8e5f42dd9afbf204ea72e2168f7e2aec90a1",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/lexical.py:indexed_text",
+      "rationale": "Publishes decomposed CamelCase, snake_case and accent-normalized tokens used by persistent postings without claiming translation or semantic identity.",
+      "test_refs": [
+        "tests/test_governance_support.py",
+        "tests/test_lexical_intent.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-LEXICAL-INTENT.md",
+      "source_sha256": "8ebd88156d167d994cdca4e63eae8e5f42dd9afbf204ea72e2168f7e2aec90a1",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/lexical.py:match_expression",
+      "rationale": "Quotes normalized literal tokens and distinguishes natural-language OR from identifier AND expressions, including empty terms.",
+      "test_refs": [
+        "tests/test_governance_support.py",
+        "tests/test_lexical_quality.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-LEXICAL-INTENT.md",
+      "source_sha256": "8ebd88156d167d994cdca4e63eae8e5f42dd9afbf204ea72e2168f7e2aec90a1",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/retrieval.py:retrieve.admit",
+      "rationale": "Bounds visited nodes during published SPEC/ADR expansion and reports intent_node_limit rather than admitting additional nodes; bounded retrieval preserves declared edge and source provenance.",
+      "test_refs": [
+        "tests/test_lexical_intent.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md",
+      "source_sha256": "faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/ontology.py:OntologyFederationError",
+      "rationale": "ValueError subtype raised for an invalid explicit owner selection, which ground --read-bodies reports as a failure before any acquisition.",
+      "test_refs": [
+        "tests/test_federation.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C5.md",
+      "source_sha256": "faf6b16b78ec654bbc3e9782a8273b744988e851d00657dbc7fa9ce5ea4a9205",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/ontology.py:parse_owner_roots",
+      "rationale": "Parses the explicit REPOSITORY=PATH owner checkouts that ground --read-bodies acquires bodies from, resolving relative paths against the caller base; rejects absent components and normalized duplicate owner names.",
+      "test_refs": [
+        "tests/test_federation.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:ASTPydanticVisitor",
+      "rationale": "Extracts supported Python model forms from AST while ignoring ordinary classes and never executing module effects.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:ASTPydanticVisitor.__init__",
+      "rationale": "Normalizes backslash source paths and initializes per-visitor contract collections independently.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:ASTPydanticVisitor._extract_spec_links",
+      "rationale": "Normalizes and deduplicates model docstring tags, including absent and criterion-free annotations.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:ASTPydanticVisitor.visit_ClassDef",
+      "rationale": "Recognizes BaseModel/Schema and supported simple, qualified and called dataclass decorators; preserves local annotated types, defaults, lines and own tags.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:JSONSchemaParser",
+      "rationale": "Provides shallow JSON Schema extraction distinct from ordinary JSON and explicit malformed JSON diagnostics, without reference resolution.",
+      "test_refs": [
+        "tests/test_governance_schema.py",
+        "tests/test_specgraph_core.py",
+        "tests/test_adversarial_probes.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:JSONSchemaParser.parse_file",
+      "rationale": "Preserves property types/descriptions, required membership, deduplicated tags, relative identity and bounded raw text; reports parse, read, encoding and escape errors.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SQLSchemaParser",
+      "rationale": "Extracts bounded table/view contracts while retaining diagnostics for unsupported residual SQL rather than claiming a complete SQL parser.",
+      "test_refs": [
+        "tests/test_governance_schema.py",
+        "tests/test_specgraph_core.py",
+        "tests/test_adversarial_probes.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SQLSchemaParser._extract_spec_tags",
+      "rationale": "Reads explicit SQL comment annotations with normalized criteria and deduplicated criterion-free tags; changed tags alter extracted links.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SQLSchemaParser.parse_file",
+      "rationale": "Preserves table/view IDs, lines, raw definitions and NUMERIC(10,2); skips table constraints as fields and diagnoses residual ALTER, invalid UTF-8, read errors and root escape.",
+      "test_refs": [
+        "tests/test_governance_schema.py",
+        "tests/test_adversarial_probes.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaContract",
+      "rationale": "Constructs cross-format contract records with relative identity, kind, line bounds, fields, tags and raw text, with independent mutable defaults.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaField",
+      "rationale": "Constructs fields preserving name, type, required and description; default values and format-specific required/default mutations are explicitly compared.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaParser",
+      "rationale": "Coordinates offline SQL, JSON and AST model discovery while retaining valid records alongside aggregated diagnostics.",
+      "test_refs": [
+        "tests/test_governance_schema.py",
+        "tests/test_specgraph_core.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaParser.discover_schemas",
+      "rationale": "Discovers explicit files/directories across .sql/.ddl/.json/.py, honors excluded components, ignores other suffixes and aggregates malformed JSON, AST, encoding and escaping search errors.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-04"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaParser.parse_python_models",
+      "rationale": "Reads strict UTF-8 and parses local model AST without executing fixture effects; reports syntax, read, encoding and path escape failures.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "target_kind": "schema",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaContract",
+      "rationale": "Independent schema record: asdict checks all contract field defaults and isolated field/tag lists, complemented by exact SQL, JSON and Python extracted record assertions.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "target_kind": "schema",
+      "target_id": "tare.tools.specgraph:src/specgraph/schema_parser.py:SchemaField",
+      "rationale": "Independent schema record: asdict checks name/type/required/description defaults, with cross-format field equality and positive/negative required, type and description mutations.",
+      "test_refs": [
+        "tests/test_governance_schema.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor",
+      "rationale": "Coordinates AST-only route/tool extraction with lexical identities; forbidden module effect is never executed.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.__init__",
+      "rationale": "Initializes independent collections, normalized paths, lexical identities and local handler references; tree-less fallback retains normalized identity.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor._collect_prefixes",
+      "rationale": "Combines literal APIRouter/Blueprint prefixes with local include/register prefixes into exact endpoint paths.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor._extract_spec_links",
+      "rationale": "Normalizes explicit spec/criterion tags, removes repeated tags and preserves empty or criterion-free annotations.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor._inspect_function",
+      "rationale": "Extracts literal route methods/default GET and called/bare MCP decorators with published name, positional parameters, description and tags.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.visit_AsyncFunctionDef",
+      "rationale": "Inspects async endpoint/tool definitions and restores scope after traversal, preserving nested async tool identity.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.visit_ClassDef",
+      "rationale": "Maintains and restores class scopes so method endpoints and tools retain Service-qualified handlers without leaking scope.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.visit_Expr",
+      "rationale": "Extracts positional/keyword imperative registrations with literal methods, router prefix, lexical handler or explicit dynamic_handler fallback.",
+      "test_refs": [
+        "tests/test_governance_api.py",
+        "tests/test_python_resolution.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ASTApiVisitor.visit_FunctionDef",
+      "rationale": "Inspects synchronous definitions and traverses nested functions with outer.handler identity while restoring scope.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ApiAndMcpParser",
+      "rationale": "Provides bounded offline file/discovery extraction returning endpoints, tools and explicit diagnostics rather than importing fixture modules.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ApiAndMcpParser.discover_apis_and_tools",
+      "rationale": "Honors explicit file/directory searches and excluded path components, aggregating AST/UTF-8/security errors with valid results.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ApiAndMcpParser.parse_file",
+      "rationale": "Reads strict UTF-8 and parses AST without executing a forbidden top-level effect; reports invalid syntax/encoding and root escape.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ApiEndpoint",
+      "rationale": "Constructs endpoint records preserving method/path, handler, source lines, docstring and independent linked_specs defaults.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:McpToolContract",
+      "rationale": "Constructs MCP records preserving published name/description, handler, lines and independent parameter/tag lists.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "schema",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:ApiEndpoint",
+      "rationale": "Endpoint schema fields/defaults are compared explicitly via asdict, including line bounds, nullable docstring and isolated tags; independent of its code binding.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
+      "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "schema",
+      "target_id": "tare.tools.specgraph:src/specgraph/api_parser.py:McpToolContract",
+      "rationale": "MCP schema fields/defaults are compared explicitly via asdict, including source identity, published metadata and isolated parameter/tag lists; independent of its code binding.",
+      "test_refs": [
+        "tests/test_governance_api.py"
+      ]
+    },
     {
       "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C1.md",
       "source_sha256": "8e7cd9d788c838e4888ba3d6070231a5844708800d4a701b0cdaee6c8bac37c5",
@@ -4317,56 +5399,202 @@
     {
       "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
       "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
-      "criteria": ["AC-06"],
+      "criteria": [
+        "AC-06"
+      ],
       "target_kind": "code",
       "target_id": "tare.tools.specgraph:src/specgraph/__init__.py:__dir__",
       "rationale": "Expose a sorted union of loaded names and available public exports without eagerly loading those exports.",
-      "test_refs": ["tests/test_public_sdk_governance.py"]
+      "test_refs": [
+        "tests/test_public_sdk_governance.py"
+      ]
     },
     {
       "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
       "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
-      "criteria": ["AC-06"],
+      "criteria": [
+        "AC-06"
+      ],
       "target_kind": "code",
       "target_id": "tare.tools.specgraph:src/specgraph/__init__.py:__getattr__",
       "rationale": "Load only the requested public export, cache its value and reject unknown attributes with AttributeError.",
-      "test_refs": ["tests/test_public_sdk_governance.py"]
+      "test_refs": [
+        "tests/test_public_sdk_governance.py"
+      ]
     },
     {
       "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
       "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
-      "criteria": ["AC-06"],
+      "criteria": [
+        "AC-06"
+      ],
       "target_kind": "code",
       "target_id": "tare.tools.specgraph:src/specgraph/cli.py:build_parser",
       "rationale": "Preserve explicit command options, defaults and format choices; derive CLI version from the SDK and explain section-only kind filtering.",
-      "test_refs": ["tests/test_public_sdk_governance.py"]
+      "test_refs": [
+        "tests/test_public_sdk_governance.py"
+      ]
     },
     {
       "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
       "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
-      "criteria": ["AC-06"],
+      "criteria": [
+        "AC-06"
+      ],
       "target_kind": "code",
       "target_id": "tare.tools.specgraph:src/specgraph/cli.py:dump_trace",
       "rationale": "Serialize the complete matrix as JSON/YAML and render selected table/Markdown sections, including code/tests content and separate API/MCP selections.",
-      "test_refs": ["tests/test_public_sdk_governance.py"]
+      "test_refs": [
+        "tests/test_public_sdk_governance.py"
+      ]
     },
     {
       "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
       "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
-      "criteria": ["AC-06"],
+      "criteria": [
+        "AC-06"
+      ],
       "target_kind": "code",
       "target_id": "tare.tools.specgraph:src/specgraph/cli.py:handle_init",
       "rationale": "Create the explicitly requested project scaffold while preserving existing configuration and sample specification bytes.",
-      "test_refs": ["tests/test_public_sdk_governance.py"]
+      "test_refs": [
+        "tests/test_public_sdk_governance.py"
+      ]
     },
     {
       "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-GOVERNANCE-001.md",
       "source_sha256": "8011c0d68c0603159c03afc138aa791d982156679acf46825f3c71ee0ca875c7",
-      "criteria": ["AC-06"],
+      "criteria": [
+        "AC-06"
+      ],
       "target_kind": "code",
       "target_id": "tare.tools.specgraph:src/specgraph/cli.py:main",
       "rationale": "Route explicit commands with parsed root, format and flags, preserving PASS/FAIL returns and handled-error diagnostics without inferring qualification.",
-      "test_refs": ["tests/test_public_sdk_governance.py"]
+      "test_refs": [
+        "tests/test_public_sdk_governance.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X3.md",
+      "source_sha256": "125ad9736ebab09a36cc36f87996e664227d3e85c27acedfc5c559a34b3505b1",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/context.py:_json",
+      "rationale": "Serializes X3 snapshot, handle, and delta envelopes as canonical deterministic UTF-8 JSON without NaN for digest stability and exact wire-size comparisons.",
+      "test_refs": [
+        "tests/test_context_delta.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X3.md",
+      "source_sha256": "125ad9736ebab09a36cc36f87996e664227d3e85c27acedfc5c559a34b3505b1",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/context.py:_digest",
+      "rationale": "Computes deterministic SHA-256 digests over canonical X3 context units and snapshot handles so every unit change or removal is detected.",
+      "test_refs": [
+        "tests/test_context_delta.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X3.md",
+      "source_sha256": "125ad9736ebab09a36cc36f87996e664227d3e85c27acedfc5c559a34b3505b1",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/context.py:_selection",
+      "rationale": "Selects and canonically sorts CODE_IMPLEMENTS_SPEC and TEST_VERIFIES_SPEC edges for a spec so X3 snapshots and deltas stay deterministic.",
+      "test_refs": [
+        "tests/test_context_delta.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X3.md",
+      "source_sha256": "125ad9736ebab09a36cc36f87996e664227d3e85c27acedfc5c559a34b3505b1",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/context.py:_valid_handle",
+      "rationale": "Validates untrusted client handle structure, depth/size bounds, repo/Work/spec binding, TTL expiration, unit hash map, and snapshot digest before emitting a delta.",
+      "test_refs": [
+        "tests/test_context_delta.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X3.md",
+      "source_sha256": "125ad9736ebab09a36cc36f87996e664227d3e85c27acedfc5c559a34b3505b1",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/context.py:_valid_handle.is_hash",
+      "rationale": "Enforces strict 64-character lowercase hexadecimal SHA-256 syntax for generation, snapshot, and unit digests inside X3 handle validation.",
+      "test_refs": [
+        "tests/test_context_delta.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X3.md",
+      "source_sha256": "125ad9736ebab09a36cc36f87996e664227d3e85c27acedfc5c559a34b3505b1",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/context.py:ContextPackager.generate_spec_snapshot",
+      "rationale": "Recomputes a complete bounded structured context snapshot and digest-bound TTL handle for a Work and spec with zero cache writes (preserving K=1 store semantics).",
+      "test_refs": [
+        "tests/test_context_delta.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X3.md",
+      "source_sha256": "125ad9736ebab09a36cc36f87996e664227d3e85c27acedfc5c559a34b3505b1",
+      "criteria": [
+        "AC-01"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/context.py:ContextPackager.generate_spec_snapshot.add",
+      "rationale": "Appends an indivisible spec, code, or test context unit together with its canonical SHA-256 digest during X3 snapshot assembly.",
+      "test_refs": [
+        "tests/test_context_delta.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-X3.md",
+      "source_sha256": "125ad9736ebab09a36cc36f87996e664227d3e85c27acedfc5c559a34b3505b1",
+      "criteria": [
+        "AC-01",
+        "AC-02"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/context.py:ContextPackager.generate_spec_delta",
+      "rationale": "Computes a smaller X3 delta containing all changed upserts and removed unit IDs against a valid handle, or falls back to a full refresh on expiration, binding mismatch, or non-smaller wire size.",
+      "test_refs": [
+        "tests/test_context_delta.py"
+      ]
+    },
+    {
+      "source_ref": "tare.tools.specgraph:docs/specs/SPEC-SPECGRAPH-C7.md",
+      "source_sha256": "a65a587a309d3f8a6c8db386910021f122fbe14d2505cf813b2fa258846aaa8e",
+      "criteria": [
+        "AC-01",
+        "AC-03"
+      ],
+      "target_kind": "code",
+      "target_id": "tare.tools.specgraph:src/specgraph/hook_context.py:_assess_context",
+      "rationale": "Assesses delivered static-reference completeness within hook context and reports explicit bounded recovery reasons when symbols, references, coverage, or worktree freshness are incomplete.",
+      "test_refs": [
+        "tests/test_hook_context.py"
+      ]
     }
   ]
 }
