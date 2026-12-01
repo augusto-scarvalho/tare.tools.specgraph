@@ -55,6 +55,7 @@ def reconstruct(previous, change):
 
 @pytest.mark.parametrize("edit", ["code", "spec", "test_delete", "link_delete", "symbol_delete", "shift", "unrelated"])
 def test_fresh_reconstruction_after_edits(repo, edit):
+    """@verifies SPEC-SPECGRAPH-X3 [AC-01]"""
     before = snapshot(repo)
     source = repo / "src/a.py"
     tests = repo / "tests/test_a.py"
@@ -109,6 +110,7 @@ def test_spec_intent_and_ac_removal_reconstruct(repo):
     "integer", "timestamp_type", "wire_size",
 ])
 def test_bad_handles_refresh_with_complete_context(repo, mutation):
+    """@verifies SPEC-SPECGRAPH-X3 [AC-02]"""
     full = snapshot(repo)
     handle = copy.deepcopy(full["handle"])
     if mutation == "expired":
