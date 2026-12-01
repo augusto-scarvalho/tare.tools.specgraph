@@ -4,6 +4,7 @@ Notable changes to `tare.tools.specgraph` are recorded here, newest first.
 
 ## Unreleased
 
+- Normalize `specgraph.yaml` line endings to LF before hashing in `tests/test_governance_residual_audit.py` so the scope-immutability check matches consistently across Windows CRLF and Linux LF checkouts.
 - Resolve the 9 remaining governed orphan code symbols in `planning/traceability-mappings.json` (`SPECGRAPH-FOLLOWUP-GOVERNANCE-20260908`, `SPEC-SPECGRAPH-GOVERNANCE-001` `AC-07`), bringing governed code coverage to 100.0% (0 orphan code symbols, 0 orphan schemas, 0 unverified specs) while keeping `specgraph.yaml` unchanged and preserving the 4 non-code/evaluation specs as explicit residual debt (`planning/traceability-mappings.json`, `tests/test_context_delta.py`, `tests/test_governance_residual_audit.py`).
 - Remove retired `tools/pilot_http.py` (which imported removed `compute_plane.{http_transport,agent_session,http_runtime}` modules), fail closed explicitly if an `http-*` pilot host is requested in `tools/qualify_context_pilot.py`, and remove the dead conditional filter in `src/specgraph/cache.py` `ImportFrom` staleness extraction.
 - The pre-push hook now checks unpublished commits' author and committer emails via `tools/push_preflight.py`, refusing any non-GitHub-noreply address before pushing branches or tags (and cleanly ignoring an empty line forwarded by a hook wrapper).

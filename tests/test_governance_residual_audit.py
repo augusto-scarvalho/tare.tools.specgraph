@@ -12,7 +12,7 @@ from specgraph.graph import CausalTraceabilityMatrix
 from specgraph.hook_context import _assess_context
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_SPECGRAPH_YAML_SHA256 = "ecc5d9641464b9596e4a7b2654a168a008d30079bf95d9d0d349b3bf59e607d3"
+EXPECTED_SPECGRAPH_YAML_LF_SHA256 = "d113615236634b5560aca54415b9c4479db2d5a237add825d6d9084767c5a073"
 EXPECTED_RESIDUAL_ORPHAN_SPECS = {
     "SPEC-SPECGRAPH-C8",
     "SPEC-SPECGRAPH-GRAPHIFY-COMPARISON",
@@ -23,8 +23,9 @@ EXPECTED_RESIDUAL_ORPHAN_SPECS = {
 
 def test_governed_code_and_schemas_have_zero_orphans_while_preserving_scope_and_spec_debt():
     """@verifies SPEC-SPECGRAPH-GOVERNANCE-001 [AC-07]"""
-    yaml_sha = hashlib.sha256((REPO_ROOT / "specgraph.yaml").read_bytes()).hexdigest()
-    assert yaml_sha == EXPECTED_SPECGRAPH_YAML_SHA256
+    yaml_bytes = (REPO_ROOT / "specgraph.yaml").read_bytes().replace(b"\r\n", b"\n")
+    yaml_sha = hashlib.sha256(yaml_bytes).hexdigest()
+    assert yaml_sha == EXPECTED_SPECGRAPH_YAML_LF_SHA256
 
     matrix = CausalTraceabilityMatrix.build(REPO_ROOT, auto_cache=False)
     report = matrix.drift_check()
