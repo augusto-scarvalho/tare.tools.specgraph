@@ -20,6 +20,7 @@ _EXPORTS.update({
     "import_scip_json": ("scip_adapter", "import_scip_json"),
     "TreeSitterCodeParser": ("extractors", "TreeSitterCodeParser"),
     "language_capabilities": ("extractors", "language_capabilities"),
+    "project_recon_observation": ("recon_evidence", "project_recon_observation"),
 })
 
 __all__ = sorted(_EXPORTS)
