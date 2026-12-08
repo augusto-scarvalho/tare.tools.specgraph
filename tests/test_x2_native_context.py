@@ -232,6 +232,8 @@ def test_real_collector_default_recovery_and_hash_refusal(tmp_path, native_depen
                               if start <= i <= end),
             "start": start, "end": end, "requested_end": end,
             "truncated": False, "next_start": None}
+        if "final_newline" in envelope and end >= len(lines):
+            expected_envelope["final_newline"] = observed_raw.endswith((b"\n", b"\r"))
         assert envelope == expected_envelope
         numbered = envelope["text"]
         context_event, read_event = packet["observations"]
